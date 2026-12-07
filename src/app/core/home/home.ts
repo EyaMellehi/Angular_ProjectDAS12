@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ConferenceList } from '../conference-list/conference-list';
+import { ConferenceList } from '../../features/conference/conference-list/conference-list';
 @Component({
   imports: [FormsModule, ConferenceList],
   selector: 'app-home',
