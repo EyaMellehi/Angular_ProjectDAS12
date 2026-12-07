@@ -117,11 +117,15 @@ export class ConferenceList {
     if (this.favList().includes(conf)) {
       return alert('This conference is already in your favorites list.');
     }
+    
     return this.favList().push(conf);
   }
-  addLike(conf:Conference) {
-    return conf.nbLikes++;
-  }
+  
+addLike(id: number) {
+  this.confList.update(
+    confs =>confs.map(c =>c.id === id? { ...c, nbLikes: c.nbLikes + 1 }: c));
+}
+
   filter() {
     return this.confList().filter(conf => conf.titre.toLowerCase().includes(this.searchItem.toLowerCase()));
   }

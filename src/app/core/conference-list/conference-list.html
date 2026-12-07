@@ -5,7 +5,7 @@
 <div class="container-fluid d-flex flex-wrap justify-content-center">
     @for (conf of filter(); track conf.id) {
         @if(conf.nbPlaces > 0) {
-            <app-card [conf]="conf"></app-card>
+            <app-card [conf]="conf"(likerFromCard)="addLike($event)"(addToFavoritesFromCard)="addToFavorites($event)"></app-card>
         }
     }@empty {
         <h2>Pas de conferences  </h2>
